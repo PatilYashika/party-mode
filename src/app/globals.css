@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --swiggy-orange: #fc8019;
+  --swiggy-orange-hover: #e56d0c;
+  --swiggy-orange-soft: #fff4ec;
+  --swiggy-charcoal: #202124;
+  --swiggy-grey-bg: #f7f7f7;
+  --swiggy-green: #1ba672;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--swiggy-grey-bg);
+  color: var(--swiggy-charcoal);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Modern Web Guidance: Dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(94vw, 680px);
+  max-height: 90dvh;
+  border: none;
+  border-radius: 1rem;
+  padding: 0;
+  box-shadow: 0 24px 48px -12px rgba(32, 33, 36, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(32, 33, 36, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2.5px solid #fc8019;
+  outline-offset: 2px;
+}
+
+/* Form controls accessible baseline */
+input, select, textarea {
+  font: inherit;
+  font-size: max(0.9375rem, 1em);
+}
+
+/* Responsive Data Table container queries */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
